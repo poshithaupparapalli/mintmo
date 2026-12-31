@@ -1,43 +1,31 @@
-# Firmware
+# firmware
 
-C code for the AVR128DA28 microcontroller goes here.
+| folder | what it does |
+|---|---|
+| `buttons` | prints the name of any button you press |
+| `mint` | draws the mint on the screen. it blinks, and smiles when you hold A |
 
-## Source
+## running the code without the parts
 
-The firmware is based on lcamtuf's audio toy project.
-- Blog post: https://lcamtuf.substack.com/p/mcu-land-part-4-building-an-audio
-- <!-- TODO: find and link to his actual source code repository -->
+1. go to [wokwi.com/projects/new/esp32-s3](https://wokwi.com/projects/new/esp32-s3)
+2. paste `mint/mint.ino` into the `sketch.ino` tab
+3. paste `mint/diagram.json` into the `diagram.json` tab
+4. in Library Manager, add `Adafruit GFX Library` and `Adafruit ILI9341`
+5. press play, then hold the red button
 
-## Key Concepts to Understand
+## running it on the real board
 
-Before trying to modify anything, read through the code and understand:
+In the Arduino IDE, install the `esp32` boards, pick **ESP32S3 Dev Module**, open the `.ino` file and press Upload.
 
-- [ ] How the ADC samples the mic input (analog → digital conversion)
-- [ ] How samples are written to flash memory over SPI
-- [ ] How the DAC outputs audio for playback
-- [ ] How buttons are read (interrupt-driven? polling?)
-- [ ] How playback effects work (reverse = read array backwards, speed = change sample rate)
+## the games
 
-## Toolchain Setup
+The games run on [Retro-Go](https://github.com/ducalex/retro-go). [ESP32-S3 Retro Handheld](https://github.com/bernardomuniz/esp32-s3-retro-handheld) has a ready-made version for this board. From that repo's folder:
 
-<!-- TODO: document how you set up your build environment -->
-
-You'll need:
-- `avr-gcc` — compiler for AVR chips
-- `avrdude` or `pymcuprog` — to flash firmware via UPDI
-- A UPDI programmer (or Arduino running SerialUPDI)
-
-### macOS
-```
-# TODO
+```bash
+pip install esptool
+esptool.py --chip esp32s3 write_flash 0x0 firmware/retro-go_1.46-dirty_esp32-s3-devkit.img
 ```
 
-### Linux
-```
-# TODO
-```
+Games go on the memory card in `/roms/nes` and `/roms/gb`. No game files in this repo.
 
-### Windows
-```
-# TODO
-```
+The board runs one at a time for now: loading Retro-Go replaces the mint, and the other way around.

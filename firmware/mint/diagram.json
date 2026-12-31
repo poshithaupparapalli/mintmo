@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "author": "poshitha",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-ili9341", "id": "lcd", "top": -60, "left": 220, "rotate": 90, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btnA", "top": 260, "left": 220, "attrs": { "color": "red", "label": "A" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd:VCC", "esp:3V3.1", "red", [] ],
+    [ "lcd:GND", "esp:GND.1", "black", [] ],
+    [ "lcd:CS", "esp:GND.1", "black", [] ],
+    [ "lcd:RST", "esp:3", "orange", [] ],
+    [ "lcd:D/C", "esp:47", "green", [] ],
+    [ "lcd:MOSI", "esp:12", "blue", [] ],
+    [ "lcd:SCK", "esp:48", "purple", [] ],
+    [ "lcd:LED", "esp:39", "white", [] ],
+    [ "btnA:1.l", "esp:15", "green", [] ],
+    [ "btnA:2.r", "esp:GND.2", "black", [] ]
+  ]
+}
