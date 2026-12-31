@@ -1,14 +1,3 @@
-Music Tinbox 
+altoids tin computer
 
-A pocket-sized audio recorder & player that fits inside an Altoids tin.
-
-What I hope It Does
-- Record audio from an electret microphone
-- Play back recordings with effects (reverse, fast, slow)
-- LED status indicators
-- USB-C powered
-- Fits in an Altoids tin
-
-Status
-
-Understand the circuit (read lcamtuf's blog post + Sage's schematic)
+I wanted a Switch so bad but my mom didn't get me one, so I wanted to make a tiny computer inside an Altoids tin, to play games and not reach for my phone all the time. It plays retro games and takes (bad) photos lol. Built around an ESP32-S3. Inspired by mintyPi, Pi Tin and Music Tinbox.
